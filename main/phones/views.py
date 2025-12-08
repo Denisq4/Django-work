@@ -10,20 +10,21 @@ def index(request):
 def show_catalog(request):
     template = 'catalog.html'
     phone_all = Phone.objects.all()
-    context = {'phones': phone_all}
     sort_page = request.GET.get('sort')
     if sort_page == 'max_price':
-        phone_all = phone_all.order_by('price').reverse()
+        phone_all = phone_all.order_by('-price')
     elif sort_page == 'min_price':
         phone_all = phone_all.order_by('price')
     elif sort_page == 'name':
         phone_all = phone_all.order_by('name')
+
+    context = {'phones': phone_all}
 
     return render(request, template, context)
 
 
 def show_product(request, slug):
     template = 'product.html'
-    phone = Phone.objects.get(slug=slug)
-    context = {phone: 'phones'}
+    phone = Phone.objects.filter(slug=slug).first()
+    context = {'phone': phone}
     return render(request, template, context)

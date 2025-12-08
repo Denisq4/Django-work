@@ -13,6 +13,7 @@ class Command(BaseCommand):
         with open('phones.csv', 'r') as file:
             phones = list(csv.DictReader(file, delimiter=';'))
 
+
         for phone in phones:
             new_phone = Phone.objects.create(
             id = phone['id'],
@@ -23,3 +24,5 @@ class Command(BaseCommand):
             lte_exists = phone['lte_exists'],
             slug = slugify(phone['name']))
 
+
+    pass
